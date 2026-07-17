@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ledger Frontend</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Ledger Dashboard</h1>
+    </header>
+    <main>
+      <section class="card" id="auth-section">
+        <h2>User Authentication</h2>
+        <div class="form-row">
+          <button id="show-register">Register</button>
+          <button id="show-login">Login</button>
+          <button id="logout" disabled>Logout</button>
+        </div>
+        <form id="auth-form">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" required />
+          </div>
+          <button type="submit" id="submit-auth">Submit</button>
+        </form>
+        <div id="auth-message" class="message"></div>
+      </section>
+
+      <section class="card" id="dashboard" hidden>
+        <h2>Account Dashboard</h2>
+        <div class="button-row">
+          <button id="create-account">Create Account</button>
+          <button id="refresh-accounts">Refresh Accounts</button>
+        </div>
+        <div id="accounts-list"></div>
+      </section>
+
+      <section class="card" id="transaction-section" hidden>
+        <h2>Transactions</h2>
+        <form id="transaction-form">
+          <div class="form-group">
+            <label for="from-account">From Account</label>
+            <select id="from-account" required></select>
+          </div>
+          <div class="form-group">
+            <label for="to-account">To Account</label>
+            <input type="text" id="to-account" placeholder="Account ID" required />
+          </div>
+          <div class="form-group">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" min="1" required />
+          </div>
+          <button type="submit">Send Transaction</button>
+        </form>
+        <div id="transaction-message" class="message"></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
