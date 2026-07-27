@@ -26,32 +26,23 @@ body {
   perspective: 1000px;
 }
 
-/* Background Video */
-.video-container {
+/* Animated Gradient Background */
+.animated-bg {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
   z-index: -1;
-  overflow: hidden;
+  background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #0a0a2e, #1a1a3e);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
 }
 
-#bg-video {
-  width: 100vw;
-  height: 100vh;
-  object-fit: cover;
-  filter: blur(2px) brightness(0.6);
-  transform: scale(1.05); /* hides the edges of the blur */
-}
-
-.video-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at center, rgba(3, 7, 18, 0.4) 0%, rgba(3, 7, 18, 0.85) 100%);
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 #app {

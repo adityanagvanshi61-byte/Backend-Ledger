@@ -9,6 +9,11 @@ async function authMiddleware(req, res, next) {
     }
 
     try {
+        const isBlacklisted = await tokenBlackListModel.findOne({ token });
+        if (isBlacklisted) {
+            return res.status(401).json({ message: 'Unauthorized access, token is invalid', status: 401 });
+        }
+
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
         const user = await userModel.findById(decoded.id);
         if (!user) {

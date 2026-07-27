@@ -127,10 +127,8 @@ async function handleAuthSubmit(event) {
 
 async function handleLogout() {
   const data = await request('/auth/logout', 'POST');
-  if (data.status === 200) {
-    showLoggedOut();
-    setMessage(authMessage, data.message || 'Logged out successfully.', 'success');
-  }
+  showLoggedOut();
+  setMessage(authMessage, data.message || 'Logged out successfully.', 'success');
 }
 
 async function handleCreateAccount() {

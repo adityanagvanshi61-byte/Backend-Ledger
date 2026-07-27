@@ -10,6 +10,7 @@ A comprehensive bank ledger system built with Node.js, Express, and MongoDB. Fea
 - **Email Notifications**: Automated emails for registrations and transactions
 - **System User**: Built-in system user for initial fund transfers
 - **Idempotency**: Transaction idempotency keys prevent duplicate processing
+- **Token Blacklisting**: Secure logout with JWT token blacklisting
 - **Responsive UI**: Modern dashboard for account and transaction management
 
 ## Tech Stack
@@ -18,8 +19,8 @@ A comprehensive bank ledger system built with Node.js, Express, and MongoDB. Fea
 - **Database**: MongoDB with Mongoose
 - **Authentication**: JWT (JSON Web Tokens)
 - **Frontend**: HTML, CSS, JavaScript
-- **Email**: Node Mailer
-- **Security**: bcryptjs for password hashing
+- **Email**: Nodemailer with Gmail OAuth2
+- **Security**: bcryptjs for password hashing, httpOnly cookies
 
 ## Project Structure
 
@@ -27,6 +28,7 @@ A comprehensive bank ledger system built with Node.js, Express, and MongoDB. Fea
 ├── frontend/
 │   ├── index.html
 │   ├── app.js
+│   ├── money-rain.js
 │   └── styles.css
 ├── src/
 │   ├── config/
@@ -69,19 +71,25 @@ A comprehensive bank ledger system built with Node.js, Express, and MongoDB. Fea
 
 3. **Setup environment variables** (create `.env` file):
    ```
-   MONGO_URL=your_mongodb_connection_string
+   MONGO_URI=your_mongodb_connection_string
    JWT_SECRET=your_jwt_secret_key
-   NODE_ENV=development
    PORT=3000
-   
-   # Email Configuration
+   NODE_ENV=development
+
+   # Email Configuration (Gmail OAuth2)
    EMAIL_USER=your_email@gmail.com
-   EMAIL_PASS=your_app_password
+   CLIENT_ID=your_google_oauth_client_id
+   CLIENT_SECRET=your_google_oauth_client_secret
+   REFRESH_TOKEN=your_google_oauth_refresh_token
    ```
 
 4. **Start the server**:
    ```bash
-   node server.js
+   # Development (with auto-reload)
+   npm run dev
+
+   # Production
+   npm start
    ```
 
 5. **Access the application**:
@@ -103,6 +111,9 @@ A comprehensive bank ledger system built with Node.js, Express, and MongoDB. Fea
 - `POST /api/transaction` - Create a transaction between two accounts
 - `POST /api/transaction/system/initial-funds` - System user initial fund transfer
 
+### Health Check
+- `GET /health` - Check if the service is running
+
 ## Usage
 
 1. **Register**: Create a new user account with email and password
@@ -110,6 +121,16 @@ A comprehensive bank ledger system built with Node.js, Express, and MongoDB. Fea
 3. **Create Account**: Create bank accounts after logging in
 4. **Transfer Funds**: Send money between your accounts
 5. **View Balance**: Check your account balance and transaction history
+
+## Deployment
+
+This project is ready to deploy on platforms like **Render**, **Railway**, or **Heroku**:
+
+1. Set all environment variables in your platform's dashboard
+2. Set `NODE_ENV=production` for secure cookies
+3. The server uses `process.env.PORT` automatically
+4. Build command: `npm install`
+5. Start command: `npm start`
 
 ## License
 

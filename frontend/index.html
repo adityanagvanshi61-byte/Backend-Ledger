@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Backend Ledger - Secure, real-time bank ledger system with account management and transaction processing." />
   <title>Ledger Dashboard - Premium</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,13 +13,8 @@
 </head>
 <body>
   
-  <!-- Background Video -->
-  <div class="video-container">
-    <video autoplay loop muted playsinline id="bg-video">
-      <source src="https://pixabay.com/videos/download/x-10853_medium.mp4" type="video/mp4">
-    </video>
-    <div class="video-overlay"></div>
-  </div>
+  <!-- Animated Gradient Background -->
+  <div class="animated-bg"></div>
 
   <div id="app">
     <header data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
@@ -33,18 +29,18 @@
           <button id="show-login" class="glow-btn">Login</button>
           <button id="logout" class="glow-btn outline" disabled>Logout</button>
         </div>
-        <form id="auth-form">
+        <form id="auth-form" autocomplete="off">
           <div class="form-group">
             <label for="name">Name</label>
-            <input type="text" id="name" placeholder="Enter your name" />
+            <input type="text" id="name" placeholder="Enter your name" autocomplete="off" />
           </div>
           <div class="form-group">
             <label for="email">Email</label>
-            <input type="email" id="email" placeholder="email@example.com" required />
+            <input type="email" id="email" placeholder="email@example.com" required autocomplete="off" />
           </div>
           <div class="form-group">
             <label for="password">Password</label>
-            <input type="password" id="password" placeholder="••••••••" required />
+            <input type="password" id="password" placeholder="••••••••" required autocomplete="new-password" />
           </div>
           <button type="submit" id="submit-auth" class="glow-btn primary">Submit</button>
         </form>
