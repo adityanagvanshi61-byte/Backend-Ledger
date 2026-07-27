@@ -14,7 +14,7 @@ app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
 
-app.get("/",(req,res)=>{
+app.get("/health", (req, res) => {
     res.send("Ledger Service is up and running")
 })
 

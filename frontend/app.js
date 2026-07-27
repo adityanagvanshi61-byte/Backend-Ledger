@@ -67,16 +67,23 @@ async function fetchAccounts() {
 
 function renderAccounts(accounts) {
   accountsList.innerHTML = accounts.length ? accounts.map(account => `
-      <div class="account-card">
-        <strong>Account ID:</strong> ${account._id}<br>
-        <strong>Status:</strong> ${account.status}<br>
-        <strong>Currency:</strong> ${account.currency}
+      <div class="account-card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+        <h3>Account Dashboard</h3>
+        <p><strong>ID:</strong> ${account._id}</p>
+        <p><strong>Status:</strong> ${account.status}</p>
+        <p><strong>Currency:</strong> ${account.currency}</p>
+        <div class="balance">$ ${account.balance || '0.00'}</div>
       </div>
-    `).join('') : '<div class="account-card">No accounts yet.</div>';
+    `).join('') : '<div class="account-card"><h3>No accounts yet</h3><p>Create one to start</p></div>';
 
   fromAccountSelect.innerHTML = accounts.length ? accounts.map(account => `
       <option value="${account._id}">${account._id} (${account.status})</option>
     `).join('') : '<option value="">No accounts available</option>';
+
+  // Re-initialize tilt on new cards
+  if (window.VanillaTilt) {
+    VanillaTilt.init(document.querySelectorAll(".account-card"));
+  }
 }
 
 function showLoggedIn() {
@@ -161,7 +168,18 @@ async function handleTransactionSubmit(event) {
     return;
   }
 
-  setMessage(transactionMessage, data.message || 'Transaction completed.', 'success');
+  // Trigger 3D Transaction Animation
+  transactionSection.classList.add('tx-animate');
+  setTimeout(() => {
+    transactionSection.classList.remove('tx-animate');
+  }, 1500);
+
+  setMessage(transactionMessage, data.message || 'Transaction completed successfully.', 'success');
+  
+  // Clear inputs
+  document.getElementById('to-account').value = '';
+  document.getElementById('amount').value = '';
+
   await fetchAccounts();
 }
 
