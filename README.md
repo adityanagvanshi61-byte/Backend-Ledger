@@ -124,13 +124,15 @@ A comprehensive bank ledger system built with Node.js, Express, and MongoDB. Fea
 
 ## Deployment
 
-This project is ready to deploy on platforms like **Render**, **Railway**, or **Heroku**:
+This project is deployed on **Vercel** (Serverless):
 
-1. Set all environment variables in your platform's dashboard
-2. Set `NODE_ENV=production` for secure cookies
-3. The server uses `process.env.PORT` automatically
-4. Build command: `npm install`
-5. Start command: `npm start`
+🌐 **Live**: [https://backend-ledger-e8by.vercel.app](https://backend-ledger-e8by.vercel.app)
+
+To deploy your own:
+1. Import the GitHub repo on [vercel.com](https://vercel.com)
+2. Set all environment variables in Vercel's dashboard
+3. Set `NODE_ENV=production`
+4. Vercel auto-detects the `vercel.json` config and deploys
 
 ## License
 
