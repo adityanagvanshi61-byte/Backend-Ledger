@@ -72,7 +72,7 @@ function renderAccounts(accounts) {
         <p><strong>ID:</strong> ${account._id}</p>
         <p><strong>Status:</strong> ${account.status}</p>
         <p><strong>Currency:</strong> ${account.currency}</p>
-        <div class="balance">$ ${account.balance || '0.00'}</div>
+        <div class="balance">₹ ${account.balance || '0.00'}</div>
       </div>
     `).join('') : '<div class="account-card"><h3>No accounts yet</h3><p>Create one to start</p></div>';
 
