@@ -10,6 +10,7 @@ const transactionSection = document.getElementById('transaction-section');
 const accountsList = document.getElementById('accounts-list');
 const transactionForm = document.getElementById('transaction-form');
 const fromAccountSelect = document.getElementById('from-account');
+const toAccountSelect = document.getElementById('to-account');
 const transactionMessage = document.getElementById('transaction-message');
 const createAccountButton = document.getElementById('create-account');
 const refreshAccountsButton = document.getElementById('refresh-accounts');
@@ -80,6 +81,10 @@ function renderAccounts(accounts) {
       <option value="${account._id}">${account._id} (${account.status})</option>
     `).join('') : '<option value="">No accounts available</option>';
 
+  toAccountSelect.innerHTML = accounts.length ? accounts.map(account => `
+      <option value="${account._id}">${account._id} (${account.status})</option>
+    `).join('') : '<option value="">No accounts available</option>';
+
   // Re-initialize tilt on new cards
   if (window.VanillaTilt) {
     VanillaTilt.init(document.querySelectorAll(".account-card"));
@@ -146,7 +151,7 @@ async function handleTransactionSubmit(event) {
   clearMessage(transactionMessage);
 
   const fromAccountId = fromAccountSelect.value;
-  const toAccountId = document.getElementById('to-account').value.trim();
+  const toAccountId = toAccountSelect.value;
   const amount = Number(document.getElementById('amount').value);
 
   if (!fromAccountId || !toAccountId || !amount) {
